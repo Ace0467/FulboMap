@@ -30,6 +30,8 @@ export type LiveMatch = {
   kickoff: string
   competition: string
   goals: Goal[]
+  // Two-legged ties: the aggregate so far, this match included (second leg only)
+  aggregate?: { home: string; away: string }
   // TV channels (Liga Profesional only, from Promiedos), e.g. "ESPN Premium · HBO Max"
   tv?: string
 }
@@ -42,6 +44,7 @@ export type MatchesResponse = {
 type EspnCompetitor = {
   homeAway: 'home' | 'away'
   score?: string | { displayValue?: string }
+  aggregateScore?: number
   team: { id: string; abbreviation?: string; displayName: string; shortDisplayName: string }
 }
 
@@ -280,7 +283,11 @@ function toMatch(event: EspnEvent, competition: string): LiveMatch | null {
         minute: detail.clock?.displayValue ?? '',
         penalty: Boolean(detail.penaltyKick),
         ownGoal: Boolean(detail.ownGoal)
-      }))
+      })),
+    aggregate:
+      home.aggregateScore !== undefined && away.aggregateScore !== undefined
+        ? { home: String(home.aggregateScore), away: String(away.aggregateScore) }
+        : undefined
   }
 }
 

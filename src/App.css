@@ -516,6 +516,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Two-legged ties: the aggregate, a full-width line right under the score */
+.score-aggregate {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Channels: a full-width line under the score, before the venue line */
 .score-tv {
   grid-column: 1 / -1;
