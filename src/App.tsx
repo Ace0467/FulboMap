@@ -15,7 +15,7 @@ type StadiumStatus = 'live' | 'upcoming' | 'finished' | 'idle'
 type Filter = 'todos' | 'en vivo' | 'próximos' | 'finalizados'
 
 type StadiumMatch = {
-  // ESPN event id; absent for the placeholder and "no match"
+  // ESPN event id; absent for "no match"
   id?: string
   status: StadiumStatus
   competition: string
@@ -52,8 +52,6 @@ type Stadium = {
   espnTeamId: string
   // Club shirt as a CSS background, drawn inside the marker dot
   kit: string
-  // Shown when the club has no real match today
-  placeholder?: StadiumMatch
 }
 
 type StadiumView = Stadium & { match: StadiumMatch }
@@ -67,21 +65,7 @@ const stadiums: Stadium[] = [
     position: [-58.3649163, -34.6355171],
     espnVenueId: '5348',
     espnTeamId: '5',
-    kit: 'linear-gradient(180deg, #0a3a8c 0 34%, #f5b800 34% 66%, #0a3a8c 66%)',
-    placeholder: {
-      status: 'live',
-      competition: 'Partido de ejemplo',
-      homeScore: '2',
-      awayScore: '1',
-      minute: '67’',
-      rival: 'River Plate',
-      goals: [
-        { side: 'home', player: 'M. Merentiel', minute: "23'", penalty: false, ownGoal: false },
-        { side: 'away', player: 'S. Driussi', minute: "41'", penalty: false, ownGoal: false },
-        { side: 'home', player: 'S. Villa', minute: "58'", penalty: true, ownGoal: false }
-      ],
-      pin: 'BOC 2-1 RIV'
-    }
+    kit: 'linear-gradient(180deg, #0a3a8c 0 34%, #f5b800 34% 66%, #0a3a8c 66%)'
   },
   {
     id: 'monumental',
@@ -1344,9 +1328,7 @@ function App() {
         const match = pickMatch(stadium, liveMatches, fetchedAt)
         return {
           ...stadium,
-          match: match
-            ? toStadiumMatch(match, stadium, fetchedAt)
-            : (stadium.placeholder ?? noMatch)
+          match: match ? toStadiumMatch(match, stadium, fetchedAt) : noMatch
         }
       }),
     [liveMatches, fetchedAt]
