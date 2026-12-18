@@ -79,8 +79,12 @@ const LEAGUES: Record<string, string> = {
   'arg.2': 'Primera Nacional',
   'arg.3': 'Primera B',
   'arg.copa': 'Copa Argentina',
+  'arg.trofeo_de_la_campeones': 'Trofeo de Campeones',
+  'arg.supercopa': 'Supercopa Argentina',
+  'arg.supercopa.internacional': 'Supercopa Internacional',
   'conmebol.libertadores': 'Copa Libertadores',
-  'conmebol.sudamericana': 'Copa Sudamericana'
+  'conmebol.sudamericana': 'Copa Sudamericana',
+  'conmebol.recopa': 'Recopa Sudamericana'
 }
 
 // Some events (Copa Argentina, for one) name the venue but omit its id, so map our stadiums' ESPN names to ids.
